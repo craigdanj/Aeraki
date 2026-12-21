@@ -1,0 +1,27 @@
+ichos-preset 1
+name = Tin Whistle
+category = Recorder
+author = Aeraki
+comment = A bright penny whistle with quick ornaments and snappy cuts.
+ichos-state 1
+instrument = 1
+breath = 0.6
+embouchure = 0.6
+tone = 0.8
+body = 0.5
+noise = 0.5
+air = 0.35
+chiff = 0.8
+humanise = 0.35
+attack = 0.02
+release = 0.06
+vibrato_rate = 6.0
+vibrato_depth = 0.2
+vibrato_delay = 0.5
+mode = 1
+expression = 0
+glide = 0.02
+octave = 1
+reverb = 0.25
+room = 2.2
+volume = -6

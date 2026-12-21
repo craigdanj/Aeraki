@@ -1,0 +1,27 @@
+ichos-preset 1
+name = Concert Flute
+category = Flute
+author = Aeraki
+comment = A silver concert flute: clear, singing, with a gentle delayed vibrato.
+ichos-state 1
+instrument = 0
+breath = 0.6
+embouchure = 0.5
+tone = 0.5
+body = 0.5
+noise = 0.5
+air = 0.35
+chiff = 0.5
+humanise = 0.35
+attack = 0.06
+release = 0.12
+vibrato_rate = 5.2
+vibrato_depth = 0.35
+vibrato_delay = 0.35
+mode = 1
+expression = 0
+glide = 0.045
+octave = 0
+reverb = 0.3
+room = 2.2
+volume = -6

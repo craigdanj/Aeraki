@@ -1,0 +1,27 @@
+ichos-preset 1
+name = Andean Pan Pipes
+category = Pan Flute
+author = Aeraki
+comment = Breathy cane pipes with the attack of each note blown hard.
+ichos-state 1
+instrument = 2
+breath = 0.6
+embouchure = 0.5
+tone = 0.5
+body = 0.5
+noise = 0.6
+air = 0.5
+chiff = 0.8
+humanise = 0.35
+attack = 0.04
+release = 0.2
+vibrato_rate = 5.2
+vibrato_depth = 0.3
+vibrato_delay = 0.35
+mode = 0
+expression = 0
+glide = 0.045
+octave = 0
+reverb = 0.35
+room = 2.5
+volume = -6

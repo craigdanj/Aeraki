@@ -1,0 +1,27 @@
+ichos-preset 1
+name = Bright Soprano Sax
+category = Saxophone
+author = Aeraki
+comment = A straight soprano, bright and singing, with a tight embouchure.
+ichos-state 1
+instrument = 5
+breath = 0.6
+embouchure = 0.65
+tone = 0.7
+body = 0.4
+noise = 0.4
+air = 0.35
+chiff = 0.5
+humanise = 0.35
+attack = 0.06
+release = 0.12
+vibrato_rate = 5.8
+vibrato_depth = 0.4
+vibrato_delay = 0.35
+mode = 1
+expression = 0
+glide = 0.045
+octave = 0
+reverb = 0.3
+room = 2.2
+volume = -6

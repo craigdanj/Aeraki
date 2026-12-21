@@ -1,0 +1,27 @@
+ichos-preset 1
+name = Shakuhachi Meditation
+category = Shakuhachi
+author = Aeraki
+comment = Long, dark bamboo tones that swell and bend, with a wide slow vibrato.
+ichos-state 1
+instrument = 3
+breath = 0.65
+embouchure = 0.5
+tone = 0.5
+body = 0.5
+noise = 0.7
+air = 0.5
+chiff = 0.5
+humanise = 0.55
+attack = 0.3
+release = 0.5
+vibrato_rate = 4.2
+vibrato_depth = 0.5
+vibrato_delay = 0.8
+mode = 1
+expression = 0
+glide = 0.12
+octave = -1
+reverb = 0.45
+room = 4.5
+volume = -6

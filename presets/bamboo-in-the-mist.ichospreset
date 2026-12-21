@@ -1,0 +1,27 @@
+ichos-preset 1
+name = Bamboo in the Mist
+category = Shakuhachi
+author = Aeraki
+comment = A shakuhachi blown so softly the air is half the sound.
+ichos-state 1
+instrument = 3
+breath = 0.35
+embouchure = 0.5
+tone = 0.3
+body = 0.5
+noise = 0.9
+air = 0.85
+chiff = 0.5
+humanise = 0.35
+attack = 0.25
+release = 0.6
+vibrato_rate = 5.2
+vibrato_depth = 0.3
+vibrato_delay = 0.35
+mode = 1
+expression = 0
+glide = 0.045
+octave = 0
+reverb = 0.55
+room = 5.0
+volume = -4

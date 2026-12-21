@@ -1,0 +1,27 @@
+ichos-preset 1
+name = Baroque Recorder
+category = Recorder
+author = Aeraki
+comment = A wooden alto recorder: pure, steady and nearly vibrato-free.
+ichos-state 1
+instrument = 1
+breath = 0.6
+embouchure = 0.5
+tone = 0.45
+body = 0.5
+noise = 0.5
+air = 0.35
+chiff = 0.7
+humanise = 0.2
+attack = 0.06
+release = 0.12
+vibrato_rate = 5.2
+vibrato_depth = 0.08
+vibrato_delay = 0.35
+mode = 1
+expression = 0
+glide = 0.045
+octave = 1
+reverb = 0.35
+room = 2.6
+volume = -6

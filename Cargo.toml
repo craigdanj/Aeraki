@@ -1,0 +1,44 @@
+[package]
+name = "aeraki"
+version = "0.1.0"
+edition = "2024"
+description = "Aeraki: a physically modelled wind instrument (flutes, clarinet, saxophone), as a desktop app and a CLAP, VST3, LV2 and AU plugin"
+license = "MIT"
+default-run = "aeraki"
+
+# Stand-alone project (not part of the Ichos or crug workspaces).
+[workspace]
+
+[lib]
+name = "aeraki"
+path = "src/lib.rs"
+# cdylib: the CLAP/VST3/LV2 plugin (`cargo ichos bundle`); rlib: the app and tests.
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "aeraki"
+path = "src/main.rs"
+
+[dependencies]
+ichos = { path = "../Ichos/crates/ichos", features = ["clap", "vst3", "lv2"] }
+crug = { path = "../crug" }
+
+[profile.dev]
+# DSP is unusably slow unoptimised; keep debug info but optimise.
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+[package.metadata.ichos]
+name = "Aeraki"
+id = "audio.aeraki.wind"
+vendor = "Aeraki"
+au-type = "aumu"
+au-subtype = "Aerk"
+au-manufacturer = "Aerk"
+
+[dev-dependencies]
+# only for examples/screenshot.rs, which renders the panel to a PPM file
+eframe = { version = "0.38", default-features = false, features = ["default_fonts", "glow"] }

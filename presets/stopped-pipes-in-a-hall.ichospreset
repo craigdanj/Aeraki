@@ -1,0 +1,27 @@
+ichos-preset 1
+name = Stopped Pipes in a Hall
+category = Pan Flute
+author = Aeraki
+comment = A soft pan flute far back in a big stone hall.
+ichos-state 1
+instrument = 2
+breath = 0.5
+embouchure = 0.5
+tone = 0.35
+body = 0.5
+noise = 0.5
+air = 0.55
+chiff = 0.5
+humanise = 0.35
+attack = 0.15
+release = 0.4
+vibrato_rate = 4.8
+vibrato_depth = 0.4
+vibrato_delay = 0.35
+mode = 1
+expression = 0
+glide = 0.045
+octave = 0
+reverb = 0.6
+room = 6.5
+volume = -6

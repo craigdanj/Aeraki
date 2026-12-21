@@ -1,0 +1,27 @@
+ichos-preset 1
+name = Woodwind Section
+category = Flute
+author = Aeraki
+comment = Flutes in chords: poly mode for pads of real breath.
+ichos-state 1
+instrument = 0
+breath = 0.6
+embouchure = 0.5
+tone = 0.5
+body = 0.5
+noise = 0.5
+air = 0.35
+chiff = 0.5
+humanise = 0.6
+attack = 0.18
+release = 0.35
+vibrato_rate = 5.2
+vibrato_depth = 0.3
+vibrato_delay = 0.35
+mode = 2
+expression = 0
+glide = 0.045
+octave = 0
+reverb = 0.45
+room = 3.5
+volume = -9

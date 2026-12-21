@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A2718"/>
+      <stop offset="1" stop-color="#140D08"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="250" cy="270" r="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6B3F17" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#6B3F17" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" gradientUnits="userSpaceOnUse" x1="219" y1="249" x2="263" y2="293">
+      <stop offset="0" stop-color="#E2B877"/>
+      <stop offset="0.35" stop-color="#FFF0D0" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#D9AC68"/>
+      <stop offset="1" stop-color="#7A4E22"/>
+    </linearGradient>
+    <linearGradient id="brass" gradientUnits="userSpaceOnUse" x1="219" y1="249" x2="263" y2="293">
+      <stop offset="0" stop-color="#F2D58A"/>
+      <stop offset="1" stop-color="#8A6A2A"/>
+    </linearGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="108" fill="url(#lamp)"/>
+  <rect x="17" y="17" width="478" height="478" rx="107" fill="none" stroke="#C69F60" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- shadow -->
+  <line x1="122" y1="414" x2="380" y2="156" stroke="#0A0604" stroke-opacity="0.55" stroke-width="72" stroke-linecap="round" filter="url(#soft)"/>
+  <!-- the pipe -->
+  <line x1="112" y1="400" x2="370" y2="142" stroke="url(#wood)" stroke-width="60" stroke-linecap="round"/>
+  <!-- brass rings -->
+  <g stroke="url(#brass)" stroke-width="14">
+    <line x1="106" y1="364" x2="148" y2="406" transform="translate(-2 -2)"/>
+    <line x1="302" y1="168" x2="344" y2="210" transform="translate(-6 -6)"/>
+  </g>
+  <!-- finger holes and the embouchure hole -->
+  <g fill="#1A0F07" stroke="#5A3A1A" stroke-width="2.4">
+    <circle cx="153.3" cy="358.7" r="9.5"/>
+    <circle cx="181.7" cy="330.3" r="9.5"/>
+    <circle cx="210.0" cy="302.0" r="9.5"/>
+    <circle cx="246.2" cy="265.8" r="9.5"/>
+    <circle cx="274.5" cy="237.5" r="9.5"/>
+    <circle cx="302.9" cy="209.1" r="9.5"/>
+    <circle cx="344.2" cy="167.8" r="11"/>
+  </g>
+  <!-- breath -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M378 140 C 398 108, 418 128, 434 98 S 468 84, 478 60" stroke="#FF9600" stroke-opacity="0.35" stroke-width="22" filter="url(#soft)"/>
+    <path d="M378 140 C 398 108, 418 128, 434 98 S 468 84, 478 60" stroke="#FFC060" stroke-width="9"/>
+    <path d="M388 156 C 408 132, 426 146, 444 122 S 470 112, 480 96" stroke="#FFC060" stroke-opacity="0.75" stroke-width="7"/>
+    <path d="M396 172 C 414 156, 432 166, 448 150 S 470 142, 478 132" stroke="#FFC060" stroke-opacity="0.5" stroke-width="5.5"/>
+  </g>
+</svg>
