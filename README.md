@@ -2,12 +2,16 @@
 
 A **physically modelled wind instrument**, as a desktop app for macOS,
 Windows and Linux and a **CLAP, VST3, LV2 and AU plugin**. Audio, MIDI and
-plugin formats come from **Ichos**; the front panel is built with **crug**.
+plugin formats come from **Ichos**; the front panel is drawn with **ichos-vello** (vector
+graphics on the GPU, vintage theme), with a **crug** (egui) panel as the fallback where
+Vello can't run, or when `ICHOS_GUI=egui` is set.
 
 Six instruments: **flute, recorder, pan flute, shakuhachi, clarinet and
 saxophone**.
 
 ![The Aeraki front panel](docs/screenshot.png)
+
+Re-render the screenshot with `cargo run --release --example vello_screenshot -- docs/screenshot.png`.
 
 ## Run
 
@@ -103,7 +107,8 @@ Section and Breath Controller.
 | `src/dsp/voice.rs` | One player: breath, the bore models, and the sound around them |
 | `src/dsp/mod.rs` | The engine: voices, expression, the fixed control grid, the room |
 | `src/params.rs` | Every automatable parameter |
-| `src/ui/` | The crug front panel (vintage skin) |
+| `src/ui/vello.rs` | The Vello front panel: knobs, painted scope, vibrato display and keyboard |
+| `src/ui/classic.rs` | The crug (egui) fallback panel |
 | `presets/` | Factory presets |
 | `tests/render.rs` | Tuning, harmonics, legato, breath control, presets, block-size independence |
 

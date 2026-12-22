@@ -176,13 +176,12 @@ impl Plugin for Aeraki {
     }
 
     fn editor(&mut self) -> Option<Box<dyn Editor>> {
-        let library = ichos::PresetLibrary::new(&Self::INFO, Self::factory_presets());
-        Some(ui::editor(ui::Panel::new(
+        Some(ui::editor(
             self.params.clone(),
             self.status.clone(),
             self.keyboard_tx.clone(),
-            library,
-        )))
+            || ichos::PresetLibrary::new(&Self::INFO, Self::factory_presets()),
+        ))
     }
 }
 

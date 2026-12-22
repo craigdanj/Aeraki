@@ -1,10 +1,10 @@
-//! Renders the front panel once and saves it, for checking the layout
+//! Renders the crug (fallback) panel once and saves it, for checking the layout
 //! without a host: `cargo run --release --example screenshot -- panel.ppm`.
 //! Optionally loads a factory preset first: `-- panel.ppm "Smoky Tenor Sax"`.
 
 use aeraki::params::WindParams;
 use aeraki::status::Status;
-use aeraki::ui::{Panel, SIZE};
+use aeraki::ui::classic::{Panel, SIZE};
 use ichos::gui::egui;
 use ichos::params::Params;
 use std::sync::{Arc, Mutex};
