@@ -249,15 +249,20 @@ impl Panel {
         let body = Module::new("INSTRUMENT").show(ui, rect).body;
         let (choice, rest) = layout::split_top(body, 30.0, 12.0);
         ui.segmented(&p.instrument, choice);
+        ui.tooltip(choice, "Each instrument is its own physical model: a different tube, mouthpiece and body");
         let (knobs, text) = layout::split_left(rest, 372.0, 14.0);
         let cells = layout::columns(knobs, 4, 8.0);
-        Knob::new(&p.breath).diameter(58.0).label("PRESSURE").accent(AMBER).show_labelled(ui, cells[0]);
+        Knob::new(&p.breath).diameter(58.0).label("PRESSURE").tooltip("How hard the player blows. More pressure is louder and brighter; too much overblows into the next register").accent(AMBER).show_labelled(ui, cells[0]);
         Knob::new(&p.embouchure)
             .diameter(58.0).label(instrument.embouchure_name())
+            .tooltip(match instrument.embouchure_name() {
+                "REED" => "How tightly the lips hold the reed: looser is fuller and flatter, tighter is brighter",
+                _ => "The lips' shape over the hole: a tighter jet is brighter and climbs to higher registers",
+            })
             .accent(AMBER)
             .show_labelled(ui, cells[1]);
-        Knob::new(&p.tone).diameter(58.0).label("TONE").accent(AMBER).show_labelled(ui, cells[2]);
-        Knob::new(&p.body).diameter(58.0).label("BODY").accent(AMBER).show_labelled(ui, cells[3]);
+        Knob::new(&p.tone).diameter(58.0).label("TONE").tooltip("Darker to brighter: how much of the top the tube keeps").accent(AMBER).show_labelled(ui, cells[2]);
+        Knob::new(&p.body).diameter(58.0).label("BODY").tooltip("How strongly the instrument's wooden or brass body resonates").accent(AMBER).show_labelled(ui, cells[3]);
         let style = Self::dim(ui, 12.0);
         let name = p.instrument.format_normalized(p.instrument.normalized()).to_uppercase();
         let heading = ui.theme().typography.label().size(13.0).color(BRASS);
@@ -275,7 +280,7 @@ impl Panel {
         self.scope(ui, screen);
 
         let (knob, meters) = layout::split_left(controls, 72.0, 6.0);
-        Knob::new(&p.volume).diameter(56.0).label("VOLUME").accent(AMBER).show_labelled(ui, knob);
+        Knob::new(&p.volume).diameter(56.0).label("VOLUME").tooltip("Output level").accent(AMBER).show_labelled(ui, knob);
         let cols = layout::columns(meters, 3, 8.0);
         let (bars, labels): (Vec<_>, Vec<_>) = cols
             .iter()
@@ -334,13 +339,13 @@ impl Panel {
         let body = Module::new("BREATH").show(ui, rect).body;
         let rows = layout::rows(body, 2, 8.0);
         let top = layout::columns(rows[0], 4, 8.0);
-        Knob::new(&p.noise).diameter(44.0).label("NOISE").accent(BRASS).show_labelled(ui, top[0]);
-        Knob::new(&p.air).diameter(44.0).label("AIR").accent(BRASS).show_labelled(ui, top[1]);
-        Knob::new(&p.chiff).diameter(44.0).label("CHIFF").accent(BRASS).show_labelled(ui, top[2]);
-        Knob::new(&p.humanise).diameter(44.0).label("HUMAN").accent(BRASS).show_labelled(ui, top[3]);
+        Knob::new(&p.noise).diameter(44.0).label("NOISE").tooltip("Breath noise fed into the tube, coloured by it").accent(BRASS).show_labelled(ui, top[0]);
+        Knob::new(&p.air).diameter(44.0).label("AIR").tooltip("Breath heard around the tone, outside the tube").accent(BRASS).show_labelled(ui, top[1]);
+        Knob::new(&p.chiff).diameter(44.0).label("CHIFF").tooltip("The puff or tongued click at the start of each note").accent(BRASS).show_labelled(ui, top[2]);
+        Knob::new(&p.humanise).diameter(44.0).label("HUMAN").tooltip("Small, slow drifts in pitch and breath, as a real player has").accent(BRASS).show_labelled(ui, top[3]);
         let bottom = layout::columns(rows[1], 4, 8.0);
-        Knob::new(&p.attack).diameter(44.0).label("ATTACK").accent(BRASS).show_labelled(ui, bottom[0]);
-        Knob::new(&p.release).diameter(44.0).label("RELEASE").accent(BRASS).show_labelled(ui, bottom[1]);
+        Knob::new(&p.attack).diameter(44.0).label("ATTACK").tooltip("How quickly the breath swells in at the start of a note").accent(BRASS).show_labelled(ui, bottom[0]);
+        Knob::new(&p.release).diameter(44.0).label("RELEASE").tooltip("How quickly the breath dies away after a note").accent(BRASS).show_labelled(ui, bottom[1]);
         let note = Rect::from_min_max(bottom[2].min, bottom[3].max);
         let style = Self::dim(ui, 11.5);
         let at = note.left_center() + Vec2::new(6.0, -9.0);
@@ -354,9 +359,9 @@ impl Panel {
         let (screen, knobs) = layout::split_top(body, 66.0, 8.0);
         self.vibrato_screen(ui, screen);
         let cells = layout::columns(knobs, 3, 8.0);
-        Knob::new(&p.vibrato_rate).diameter(44.0).label("RATE").accent(SAGE).show_labelled(ui, cells[0]);
-        Knob::new(&p.vibrato_depth).diameter(44.0).label("DEPTH").accent(SAGE).show_labelled(ui, cells[1]);
-        Knob::new(&p.vibrato_delay).diameter(44.0).label("DELAY").accent(SAGE).show_labelled(ui, cells[2]);
+        Knob::new(&p.vibrato_rate).diameter(44.0).label("RATE").tooltip("Vibrato speed").accent(SAGE).show_labelled(ui, cells[0]);
+        Knob::new(&p.vibrato_depth).diameter(44.0).label("DEPTH").tooltip("How wide the vibrato swings").accent(SAGE).show_labelled(ui, cells[1]);
+        Knob::new(&p.vibrato_delay).diameter(44.0).label("DELAY").tooltip("How long a held note waits before its vibrato fades in").accent(SAGE).show_labelled(ui, cells[2]);
     }
 
     /// Two cycles of the vibrato, scaled by its depth, with a dot where the
@@ -385,8 +390,8 @@ impl Panel {
         let (knobs, note) = layout::split_bottom(body, 24.0, 4.0);
         let knobs = Rect::from_center_size(knobs.center(), Vec2::new(knobs.width().min(220.0), knobs.height().min(110.0)));
         let cells = layout::columns(knobs, 2, 12.0);
-        Knob::new(&p.reverb).diameter(56.0).label("REVERB").accent(AMBER).show_labelled(ui, cells[0]);
-        Knob::new(&p.room).diameter(56.0).label("DECAY").accent(AMBER).show_labelled(ui, cells[1]);
+        Knob::new(&p.reverb).diameter(56.0).label("REVERB").tooltip("How much of the hall you hear").accent(AMBER).show_labelled(ui, cells[0]);
+        Knob::new(&p.room).diameter(56.0).label("DECAY").tooltip("How long the hall rings on").accent(AMBER).show_labelled(ui, cells[1]);
         let style = Self::dim(ui, 11.5);
         ui.text(note.center(), Align2::CENTER_CENTER, "A hall around the player", &style);
     }
@@ -403,10 +408,18 @@ impl Panel {
             let control = Rect::from_min_size(control.min, Vec2::new(control.width(), 28.0));
             caption(ui, label.left_center(), Align2::LEFT_CENTER, title);
             ui.segmented(param, control);
+            ui.tooltip(
+                control,
+                if title == "VOICES" {
+                    "Mono: one note at a time. Legato: overlapping notes slur without a new attack. Poly: chords"
+                } else {
+                    "What sets how hard each note blows"
+                },
+            );
         }
         let knobs = layout::columns(cols[2], 2, 6.0);
-        Knob::new(&p.glide).diameter(40.0).label("GLIDE").accent(BRICK).show_labelled(ui, knobs[0]);
-        Knob::new(&p.octave).diameter(40.0).label("OCTAVE").accent(BRICK).show_labelled(ui, knobs[1]);
+        Knob::new(&p.glide).diameter(40.0).label("GLIDE").tooltip("How long one note slides into the next when you play legato").accent(BRICK).show_labelled(ui, knobs[0]);
+        Knob::new(&p.octave).diameter(40.0).label("OCTAVE").tooltip("Shifts everything you play up or down by octaves").accent(BRICK).show_labelled(ui, knobs[1]);
         let hint = match p.expression.value() {
             Expression::Velocity => "Each note blows as hard as it's played",
             Expression::ModWheel => "The mod wheel is your breath: no wheel, no sound",
@@ -428,6 +441,11 @@ impl Panel {
         Fader::value(&mut self.wheel, 0.0..=1.0)
             .label(if breath { "BREATH" } else { "VIB" })
             .accent(AMBER)
+            .tooltip(if breath {
+                "Your breath: no wheel, no sound (sends the mod wheel, CC 1)"
+            } else {
+                "Vibrato depth (sends the mod wheel, CC 1)"
+            })
             .show(ui, wheel);
         if self.wheel != before {
             self.send(EventKind::ControlChange {
