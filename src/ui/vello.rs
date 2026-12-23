@@ -13,7 +13,7 @@ use ichos::prelude::*;
 use ichos::vello::egui::{self, Key};
 use ichos::vello::{
     Align2, Chassis, Color32, Fader, Knob, Meter, Module, Pos2, Rect, Stroke, Theme, Ui, Vec2,
-    VelloEditor, caption, layout, paint,
+    VelloEditor, WindowIcon, caption, layout, paint,
 };
 use ichos::{EventSender, PresetLibrary};
 use std::f32::consts::TAU;
@@ -564,5 +564,10 @@ impl Panel {
 pub fn editor(panel: Panel) -> VelloEditor<Panel> {
     VelloEditor::new(SIZE, panel, |ui, panel| panel.show(ui))
         .with_theme(Theme::vintage())
+        .with_icon(WindowIcon {
+            rgba: crate::icon::rgba(256),
+            width: 256,
+            height: 256,
+        })
         .with_scaling(0.6)
 }
